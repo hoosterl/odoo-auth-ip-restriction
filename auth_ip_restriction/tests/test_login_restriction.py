@@ -139,3 +139,17 @@ class TestLoginRestriction(HttpCase):
         )
         attempt.action_add_address()
         self.assertIn(self.local, self.office_user.login_allowed_address_ids)
+
+    def test_private_address_warning(self):
+        address = self.env['login.allowed.address'].new(
+            {'name': 'LAN', 'address': '192.168.15.44'},
+        )
+        self.assertEqual(address.warning, 'private')
+        result = address._onchange_address_warning()
+        self.assertIn('192.168.15.44', result['warning']['message'])
+        self.assertIn('reverse proxy', result['warning']['message'])
+        address.address = '0.0.0.0/0'
+        self.assertEqual(address.warning, 'broad')
+        address.address = 'office.example.com'
+        self.assertFalse(address.warning)
+        self.assertIsNone(address._onchange_address_warning())

@@ -17,4 +17,6 @@ and this module adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 - Refused logins per user and address, with host name, network owner and
   range, country, city and a fixed/dynamic guess; Add makes it an allowed
   address for that user in one click
+- Warning for private or local addresses and very broad ranges, shown when
+  entered and in the lists; Add asks for confirmation for a private address
 - Managed by the Access Rights group

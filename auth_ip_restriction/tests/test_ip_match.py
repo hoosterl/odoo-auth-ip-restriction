@@ -1,6 +1,6 @@
 from odoo.tests import BaseCase, tagged
 
-from ..tools.ip_match import ip_allowed, parse_address
+from ..tools.ip_match import address_warning, ip_allowed, parse_address
 
 
 def fake_resolver(name):
@@ -42,3 +42,26 @@ class TestIpMatch(BaseCase):
         self.assertFalse(ip_allowed('', ['203.0.113.84']))
         self.assertFalse(ip_allowed(None, ['203.0.113.84']))
         self.assertFalse(ip_allowed('203.0.113.84', ['garbage!']))
+
+    def test_address_warning(self):
+        for private in (
+            '192.168.15.44',
+            '10.0.0.0/8',
+            '172.18.0.1',
+            '127.0.0.1',
+            'fe80::1',
+            'fd00::/8',
+            '::ffff:192.168.1.1',
+        ):
+            self.assertEqual(address_warning(private), 'private', private)
+        for broad in ('0.0.0.0/0', '198.0.0.0/8', '2001::/16', '::/0'):
+            self.assertEqual(address_warning(broad), 'broad', broad)
+        for fine in (
+            '203.0.113.84',
+            '203.0.113.0/28',
+            '198.51.0.0/16',
+            '2001:db8::/32',
+            'office.example.com',
+            'garbage!',
+        ):
+            self.assertEqual(address_warning(fine), '', fine)

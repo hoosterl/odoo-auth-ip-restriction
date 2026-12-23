@@ -4,7 +4,7 @@
         <field name="name">login.refused.attempt.list</field>
         <field name="model">login.refused.attempt</field>
         <field name="arch" type="xml">
-            <list create="false" edit="false">
+            <list create="false" edit="false" decoration-warning="kind == 'private'">
                 <field name="last_attempt"/>
                 <field name="user_id"/>
                 <field name="ip"/>
@@ -18,7 +18,12 @@
                 <field name="first_attempt" optional="hide"/>
                 <button name="action_add_address" type="object" string="Add"
                         icon="fa-plus" class="btn-link"
+                        invisible="kind == 'private'"
                         title="Allow this user to log in from this address"/>
+                <button name="action_add_address" type="object" string="Add"
+                        icon="fa-exclamation-triangle" class="btn-link text-warning"
+                        invisible="kind != 'private'"
+                        confirm="This is a private network address: it only matches when Odoo is reached from inside that network. If it is the address of a reverse proxy or Docker gateway, it allows everybody. Add it anyway?"/>
                 <button name="action_lookup" type="object" string="Look up again"
                         icon="fa-search" class="btn-link"/>
                 <button name="action_dismiss" type="object" string="Dismiss"

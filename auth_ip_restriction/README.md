@@ -19,6 +19,13 @@ addresses are not restricted.
 
 Wildcards such as `*.example.com` are not possible: list each host name.
 
+A private or local address (such as `192.168.15.44`) and a very broad range
+(such as `0.0.0.0/0`) get a warning when entered and are shown in orange with a
+note in the **Check** column. A private address only matches when Odoo is
+reached from inside that network, not when users come over the internet. Never
+add the address of a reverse proxy or Docker gateway: when every login seems to
+come from there, it allows everybody from everywhere.
+
 Everything is managed by the people who may edit users (Access Rights group,
 which administrators have too).
 
@@ -40,7 +47,8 @@ looks up:
 **Add** allows the user from that address: it makes an allowed address with a
 description (owner, city, country) and a comment (date of the refused login,
 fixed or dynamic, host name, network), or reuses one with the same address.
-**Dismiss** removes the line.
+**Add** asks for confirmation first when the refused address is a private
+network address. **Dismiss** removes the line.
 
 A dynamic address can change any time. For a place with a dynamic address,
 prefer a host name kept up to date by dynamic DNS over the IP address itself.

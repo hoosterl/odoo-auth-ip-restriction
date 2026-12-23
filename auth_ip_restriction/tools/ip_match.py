@@ -63,6 +63,50 @@ def is_valid_address(value):
     return True
 
 
+BROAD_PREFIX = {4: 16, 6: 32}  # shorter prefixes match a large part of the internet
+PRIVATE_BLOCKS = tuple(
+    ipaddress.ip_network(block)
+    for block in (
+        '10.0.0.0/8',
+        '100.64.0.0/10',  # carrier-grade NAT
+        '127.0.0.0/8',
+        '169.254.0.0/16',
+        '172.16.0.0/12',
+        '192.168.0.0/16',
+        '::1/128',
+        'fc00::/7',
+        'fe80::/10',
+    )
+)
+
+
+def address_warning(value):
+    """Return 'private', 'broad' or '' for an allowed address.
+
+    - private: a private, local or link-local address or range; it only
+      matches when Odoo is reached from inside that network
+    - broad: a range so large it lets in a big part of the internet
+    """
+    try:
+        kind, network = parse_address(value)
+    except ValueError:
+        return ''
+    if kind != 'network':
+        return ''
+    if isinstance(network, ipaddress.IPv6Network):
+        mapped = network.network_address.ipv4_mapped
+        if mapped and network.num_addresses == 1:
+            network = ipaddress.ip_network(mapped)
+    if any(
+        network.version == block.version and network.subnet_of(block)
+        for block in PRIVATE_BLOCKS
+    ):
+        return 'private'
+    if network.prefixlen < BROAD_PREFIX[network.version]:
+        return 'broad'
+    return ''
+
+
 def resolve_host(name, now=None):
     """Return the IP addresses a host name points to, cached for DNS_TTL."""
     now = time.monotonic() if now is None else now

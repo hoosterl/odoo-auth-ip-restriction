@@ -8,10 +8,11 @@
             <xpath expr="//page[@name='page_security']" position="after">
                 <page string="Login Restriction" name="login_restriction" groups="base.group_erp_manager">
                     <field name="login_allowed_address_ids" options="{'no_create': True}">
-                        <list>
+                        <list decoration-warning="warning">
                             <field name="name"/>
                             <field name="address"/>
                             <field name="comment"/>
+                            <field name="warning" widget="badge" decoration-warning="warning"/>
                         </list>
                     </field>
                     <div class="text-muted">
@@ -33,7 +34,12 @@
                             <field name="kind"/>
                             <button name="action_add_address" type="object" string="Add"
                                     icon="fa-plus" class="btn-link"
+                                    invisible="kind == 'private'"
                                     title="Allow this user to log in from this address"/>
+                            <button name="action_add_address" type="object" string="Add"
+                                    icon="fa-exclamation-triangle" class="btn-link text-warning"
+                                    invisible="kind != 'private'"
+                                    confirm="This is a private network address: it only matches when Odoo is reached from inside that network. If it is the address of a reverse proxy or Docker gateway, it allows everybody. Add it anyway?"/>
                             <button name="action_dismiss" type="object" string="Dismiss"
                                     icon="fa-times" class="btn-link"/>
                         </list>

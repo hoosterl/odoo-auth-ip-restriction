@@ -4,10 +4,11 @@
         <field name="name">login.allowed.address.list</field>
         <field name="model">login.allowed.address</field>
         <field name="arch" type="xml">
-            <list editable="bottom">
+            <list editable="bottom" decoration-warning="warning">
                 <field name="name"/>
                 <field name="address"/>
                 <field name="comment"/>
+                <field name="warning" widget="badge" decoration-warning="warning"/>
                 <field name="user_ids" widget="many2many_tags"/>
                 <field name="active" column_invisible="True"/>
             </list>

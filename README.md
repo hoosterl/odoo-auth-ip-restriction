@@ -12,6 +12,9 @@ allowed addresses are not restricted.
   keys on `/json/2`. The refusal message shows the IP address Odoo saw, so you
   know what to add.
 - An open session used from an address that is not allowed is closed
+- A warning for private or local addresses (they only match when Odoo is
+  reached from inside that network, and the address of a reverse proxy would
+  let everybody in) and for very broad ranges such as `0.0.0.0/0`
 - Refused logins are kept per user and address, with reverse DNS, network owner
   and range (RDAP), country and city (Odoo's GeoIP database) and a
   fixed/dynamic guess. One click on **Add** allows the address for that user.
