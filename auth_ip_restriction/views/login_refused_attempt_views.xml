@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="login_refused_attempt_view_list" model="ir.ui.view">
+        <field name="name">login.refused.attempt.list</field>
+        <field name="model">login.refused.attempt</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false">
+                <field name="last_attempt"/>
+                <field name="user_id"/>
+                <field name="ip"/>
+                <field name="attempt_count"/>
+                <field name="host_name"/>
+                <field name="owner"/>
+                <field name="network" optional="hide"/>
+                <field name="city"/>
+                <field name="country_id"/>
+                <field name="kind"/>
+                <field name="first_attempt" optional="hide"/>
+                <button name="action_add_address" type="object" string="Add"
+                        icon="fa-plus" class="btn-link"
+                        title="Allow this user to log in from this address"/>
+                <button name="action_lookup" type="object" string="Look up again"
+                        icon="fa-search" class="btn-link"/>
+                <button name="action_dismiss" type="object" string="Dismiss"
+                        icon="fa-times" class="btn-link"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="login_refused_attempt_view_search" model="ir.ui.view">
+        <field name="name">login.refused.attempt.search</field>
+        <field name="model">login.refused.attempt</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id"/>
+                <field name="ip"/>
+                <field name="host_name"/>
+                <field name="owner"/>
+                <group>
+                    <filter name="group_user" string="User" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="login_refused_attempt_action" model="ir.actions.act_window">
+        <field name="name">Refused Logins</field>
+        <field name="res_model">login.refused.attempt</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No refused logins</p>
+            <p>
+                A login refused because of the address it came from is listed
+                here, with what is known about that address. Add it to allow
+                the user from there.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="login_refused_attempt_menu"
+            action="login_refused_attempt_action"
+            parent="base.menu_users"
+            groups="base.group_erp_manager"
+            sequence="21"/>
+</odoo>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_form_login_restriction" model="ir.ui.view">
+        <field name="name">res.users.form.login.restriction</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='page_security']" position="after">
+                <page string="Login Restriction" name="login_restriction" groups="base.group_erp_manager">
+                    <field name="login_allowed_address_ids" options="{'no_create': True}">
+                        <list>
+                            <field name="name"/>
+                            <field name="address"/>
+                            <field name="comment"/>
+                        </list>
+                    </field>
+                    <div class="text-muted">
+                        Leave empty to allow login from every address. When set, a
+                        login from any other address is refused, and an open session
+                        used from another address is closed.
+                    </div>
+                    <separator string="Refused Logins" invisible="not login_refused_attempt_ids"/>
+                    <field name="login_refused_attempt_ids" readonly="1"
+                            invisible="not login_refused_attempt_ids">
+                        <list>
+                            <field name="last_attempt"/>
+                            <field name="ip"/>
+                            <field name="attempt_count"/>
+                            <field name="host_name"/>
+                            <field name="owner"/>
+                            <field name="city"/>
+                            <field name="country_id"/>
+                            <field name="kind"/>
+                            <button name="action_add_address" type="object" string="Add"
+                                    icon="fa-plus" class="btn-link"
+                                    title="Allow this user to log in from this address"/>
+                            <button name="action_dismiss" type="object" string="Dismiss"
+                                    icon="fa-times" class="btn-link"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

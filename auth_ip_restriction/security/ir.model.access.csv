@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_login_allowed_address_manager,login.allowed.address manager,model_login_allowed_address,base.group_erp_manager,1,1,1,1
+access_login_refused_attempt_manager,login.refused.attempt manager,model_login_refused_attempt,base.group_erp_manager,1,1,1,1

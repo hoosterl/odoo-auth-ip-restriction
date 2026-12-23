@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+*.mo
+.ruff_cache/
+.vscode/
+.idea/

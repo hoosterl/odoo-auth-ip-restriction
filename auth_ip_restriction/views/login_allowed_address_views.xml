@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="login_allowed_address_view_list" model="ir.ui.view">
+        <field name="name">login.allowed.address.list</field>
+        <field name="model">login.allowed.address</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="address"/>
+                <field name="comment"/>
+                <field name="user_ids" widget="many2many_tags"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="login_allowed_address_view_search" model="ir.ui.view">
+        <field name="name">login.allowed.address.search</field>
+        <field name="model">login.allowed.address</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="address"/>
+                <field name="comment"/>
+                <field name="user_ids"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="login_allowed_address_action" model="ir.actions.act_window">
+        <field name="name">Allowed Login Addresses</field>
+        <field name="res_model">login.allowed.address</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add an address users may log in from</p>
+            <p>
+                A public IP address, a range like 203.0.113.0/28 or a host name
+                that is looked up in DNS. Then pick the users on the user form,
+                tab Login Restriction.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="login_allowed_address_menu"
+            action="login_allowed_address_action"
+            parent="base.menu_users"
+            groups="base.group_erp_manager"
+            sequence="20"/>
+</odoo>
